@@ -8,9 +8,6 @@
   </a>
 </p>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=dabadeedabadae&color=0F766E&style=flat-square&label=Profile+views" alt="Profile views" />
-</p>
 
 ## About me
 
@@ -25,15 +22,5 @@
   <img src="https://skillicons.dev/icons?i=php,ts,js,py,go,java,rust&perline=7" alt="Languages" /><br/>
   <img src="https://skillicons.dev/icons?i=vue,vite,flutter,dart,swift&perline=7" alt="Frontend and mobile" /><br/>
   <img src="https://skillicons.dev/icons?i=postgres,docker,nginx,linux,git,github&perline=7" alt="Infrastructure" />
-</p>
-
-## Contributions
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dabadeedabadae/dabadeedabadae/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dabadeedabadae/dabadeedabadae/output/github-snake.svg" />
-    <img alt="Contribution snake" src="https://raw.githubusercontent.com/dabadeedabadae/dabadeedabadae/output/github-snake.svg" />
-  </picture>
 </p>
 
