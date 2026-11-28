@@ -4,14 +4,14 @@
 
 <p align="center">
   <a href="https://github.com/dabadeedabadae">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=800&color=14B8A6&center=true&vCenter=true&width=600&lines=Fullstack+developer;Backend%2C+web%2C+mobile+and+ML;Building+things+from+scratch;Always+learning%2C+powered+by+coffee+%E2%98%95" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=800&color=14B8A6&center=true&vCenter=true&width=600&lines=I+make+ideas+work;From+backend+to+mobile+apps;Building+things+from+scratch;Always+learning%2C+powered+by+coffee+%E2%98%95" alt="Typing SVG" />
   </a>
 </p>
 
 
 ## About me
 
-- Fullstack developer: backend, web frontends, mobile apps and a bit of ML
+- I build products end to end: backend, web, mobile apps and a bit of ML
 - Love building things from the ground up, down to the rendering engine
 - Always learning something new
 - Powered by coffee ☕
