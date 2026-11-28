@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F766E,50:14B8A6,100:2F6BFF&height=200&section=header&text=Yelnur%20Ayagan&fontSize=56&fontColor=ffffff&fontAlignY=36&desc=Fullstack%20developer&descAlignY=58&animation=fadeIn" alt="Yelnur Ayagan" />
+  <img src="./banner.svg" width="100%" alt="Yelnur Ayagan — pixel sakura at sunset" />
 </p>
 
 <p align="center">
@@ -12,14 +12,14 @@
   <img src="https://komarev.com/ghpvc/?username=dabadeedabadae&color=0F766E&style=flat-square&label=Profile+views" alt="Profile views" />
 </p>
 
-## 👋 About me
+## About me
 
-- 🛠️ Fullstack developer: backend, web frontends, mobile apps and a bit of ML
-- 🧭 Love building things from the ground up, down to the rendering engine
-- 📚 Always learning something new
-- ☕ Powered by coffee
+- Fullstack developer: backend, web frontends, mobile apps and a bit of ML
+- Love building things from the ground up, down to the rendering engine
+- Always learning something new
+- Powered by coffee ☕
 
-## 🧰 Tech stack
+## Tech stack
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=php,ts,js,py,go,java,rust&perline=7" alt="Languages" /><br/>
@@ -27,7 +27,7 @@
   <img src="https://skillicons.dev/icons?i=postgres,docker,nginx,linux,git,github&perline=7" alt="Infrastructure" />
 </p>
 
-## 📊 GitHub stats
+## GitHub stats
 
 <p align="center">
   <img height="165" src="https://github-readme-stats.vercel.app/api?username=dabadeedabadae&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true" alt="GitHub stats" />
@@ -38,7 +38,7 @@
   <img src="https://streak-stats.demolab.com?user=dabadeedabadae&theme=tokyonight&hide_border=true" alt="GitHub streak" />
 </p>
 
-## 🐍 Contributions
+## Contributions
 
 <p align="center">
   <picture>
@@ -48,6 +48,3 @@
   </picture>
 </p>
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2F6BFF,50:14B8A6,100:0F766E&height=110&section=footer" alt="" />
-</p>
