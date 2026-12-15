@@ -37,9 +37,9 @@ ITEMS = [
 ]
 
 W = 1200
-TOP = 150          # высота шапки
-ROW = 94           # высота строки меню
-BOTTOM = 46        # высота нижней полосы
+TOP = 118          # высота шапки
+ROW = 112          # высота строки меню: крупная надпись и строка пояснения под ней
+BOTTOM = 42        # высота нижней полосы
 H = TOP + ROW * len(ITEMS) + BOTTOM
 
 INK = "#04103a"
@@ -84,43 +84,52 @@ SEMI = Type(FONTS / "BarlowCondensed-SemiBoldItalic.ttf")
 def defs():
     return f"""<defs>
 <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#4aa3ee"/><stop offset=".22" stop-color="#1f6fd6"/><stop offset=".58" stop-color="#0c3596"/><stop offset="1" stop-color="#040c34"/></linearGradient>
-<linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<linearGradient id="body" gradientUnits="userSpaceOnUse" x1="200" y1="200" x2="460" y2="520"><stop offset="0" stop-color="#0c2f86"/><stop offset=".5" stop-color="#061a5c"/><stop offset="1" stop-color="{INK}"/></linearGradient>
-<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".95"/><stop offset=".6" stop-color="#5fb4ff" stop-opacity=".25"/><stop offset="1" stop-color="#5fb4ff" stop-opacity="0"/></linearGradient>
-<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8fd0ff" stop-opacity=".42"/><stop offset="1" stop-color="#8fd0ff" stop-opacity="0"/></radialGradient>
-<linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#020824" stop-opacity="0"/><stop offset="1" stop-color="#020824" stop-opacity=".62"/></linearGradient>
-<filter id="blur8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
-<filter id="blur3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<stop offset="0" stop-color="#3f9bf0"/><stop offset=".2" stop-color="#1668d8"/><stop offset=".55" stop-color="#0a2f9c"/><stop offset="1" stop-color="#030a30"/></linearGradient>
+<linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="120" y1="200" x2="560" y2="640"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#d9efff"/><stop offset="1" stop-color="#9fd0ff"/></linearGradient>
+<linearGradient id="cloth" gradientUnits="userSpaceOnUse" x1="140" y1="220" x2="600" y2="620"><stop offset="0" stop-color="#3f8cf0"/><stop offset=".55" stop-color="#1f5fd0"/><stop offset="1" stop-color="#113fa6"/></linearGradient>
+<linearGradient id="pick" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fd8ff"/></linearGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".55"/><stop offset=".6" stop-color="#7fc4ff" stop-opacity=".16"/><stop offset="1" stop-color="#7fc4ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#020824" stop-opacity="0"/><stop offset="1" stop-color="#020824" stop-opacity=".5"/></linearGradient>
+<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020824" stop-opacity="0"/><stop offset="1" stop-color="#020824" stop-opacity=".7"/></linearGradient>
+<filter id="blur8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="blur3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
 </defs>"""
 
 
 def water():
-    """Толща воды: градиент, лучи с поверхности, блики, косые плоскости."""
+    """Толща воды: градиент, острые косые плоскости, лучи с поверхности, блики, взвесь."""
     out = [f'<rect width="{W}" height="{H}" fill="url(#sea)"/>']
-    # лучи света: узкие клинья от поверхности, медленно «дышат»
-    for i, (x, w, lean, o, dur) in enumerate([(60, 150, 230, .55, 9), (300, 90, 200, .4, 11), (470, 210, 260, .5, 13),
-                                               (760, 70, 150, .32, 10), (900, 160, 210, .38, 12)]):
-        out.append(f'<polygon points="{x},0 {x + w},0 {x + w + lean - 40},{H * .82:.0f} {x + lean - 90},{H * .82:.0f}" fill="url(#ray)" opacity="{o}">'
-                   f'<animate attributeName="opacity" values="{o};{o * .45:.2f};{o}" dur="{dur}s" repeatCount="indefinite"/></polygon>')
+    # острые плоскости: большие треугольники и клинья разных синих — на них держится диагональ сцены
+    shards = [
+        ("0,0 520,0 0,430", "#5fb4ff", .22), ("0,0 250,0 0,640", "#bfe6ff", .12),
+        ("1200,0 1200,300 640,0", "#0b3bb6", .55), (f"1200,60 1200,520 760,{H} 520,{H}", "#062a8c", .55),
+        (f"0,{H} 0,{H - 200} 430,{H}", "#041a66", .7), (f"300,{H} 1200,{H - 290} 1200,{H}", "#03103f", .6),
+        (f"560,0 700,0 250,{H} 150,{H}", "#8fd0ff", .10), (f"820,0 870,0 520,{H} 490,{H}", "#d6efff", .10),
+        ("0,300 0,340 1200,120 1200,96", "#bfe6ff", .08),
+    ]
+    for pts, color, o in shards:
+        out.append(f'<polygon points="{pts}" fill="{color}" opacity="{o}"/>')
+    # лучи света: клинья от поверхности, медленно «дышат»
+    for x, w, lean, o, dur in [(40, 130, 240, .6, 9), (250, 70, 220, .42, 11), (400, 190, 280, .5, 13), (690, 60, 170, .3, 10)]:
+        out.append(f'<polygon points="{x},0 {x + w},0 {x + w + lean - 60},{H * .86:.0f} {x + lean - 110},{H * .86:.0f}" fill="url(#ray)" opacity="{o}">'
+                   f'<animate attributeName="opacity" values="{o};{o * .4:.2f};{o}" dur="{dur}s" repeatCount="indefinite"/></polygon>')
     # рябь у поверхности
-    out.append('<g opacity=".55">')
-    for i in range(7):
-        y = 10 + i * 11
+    out.append('<g opacity=".6">')
+    for i in range(6):
+        y = 8 + i * 10
         x0 = -200 + (i * 137) % 260
         d = f"M{x0} {y}" + "".join(f" q 60 {(-1) ** (j + i) * 7} 120 0" for j in range(13))
-        out.append(f'<path d="{d}" fill="none" stroke="#dff3ff" stroke-opacity="{.5 - i * .06:.2f}" stroke-width="{2.2 - i * .2:.1f}">'
+        out.append(f'<path d="{d}" fill="none" stroke="#eaf7ff" stroke-opacity="{.55 - i * .07:.2f}" stroke-width="{2.4 - i * .25:.1f}">'
                    f'<animateTransform attributeName="transform" type="translate" values="0 0;{(-1) ** i * 60} 0;0 0" dur="{10 + i * 2}s" repeatCount="indefinite"/></path>')
     out.append("</g>")
-    # косые плоскости в глубине: придают сцене движение по диагонали
-    for x, y, w, h, o in [(-80, 300, 520, 90, .10), (120, 520, 620, 60, .08), (560, 96, 700, 44, .10), (-40, 660, 460, 40, .07)]:
-        out.append(f'<polygon points="{x},{y + h} {x + w},{y} {x + w},{y + h * .45:.0f} {x},{y + h * 1.45:.0f}" fill="#9fd4ff" opacity="{o}"/>')
-    # взвесь: мелкие частицы
-    for _ in range(46):
-        x, y, r = random.uniform(0, W), random.uniform(60, H), random.uniform(.8, 2.2)
+    out.append(f'<rect y="{H * .5:.0f}" width="{W}" height="{H * .5:.0f}" fill="url(#deep)"/>')
+    # взвесь
+    for _ in range(40):
+        x, y, r = random.uniform(0, W), random.uniform(60, H), random.uniform(.8, 2.4)
         dur = random.uniform(5, 11)
         out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#cfeaff" opacity="{random.uniform(.12, .5):.2f}">'
-                   f'<animate attributeName="opacity" values=".05;.55;.05" dur="{dur:.1f}s" begin="-{random.uniform(0, dur):.1f}s" repeatCount="indefinite"/></circle>')
+                   f'<animate attributeName="opacity" values=".05;.6;.05" dur="{dur:.1f}s" begin="-{random.uniform(0, dur):.1f}s" repeatCount="indefinite"/></circle>')
     return "\n".join(out)
 
 
@@ -141,43 +150,75 @@ def chain(points, radii):
     return "".join(limb(points[i], radii[i], points[i + 1], radii[i + 1]) for i in range(len(points) - 1))
 
 
-def body_parts():
-    """Силуэт человека, который медленно уходит в глубину спиной вниз: голова ниже, руки и ноги тянутся к поверхности.
+_clip = [0]
 
-    Пропорции — около 7,5 «голов»; все точки в координатах сцены. Дальние рука и нога рисуются отдельно (темнее).
-    """
-    chest, pelvis = (270, 452), (356, 390)
-    far = chain([(288, 432), (304, 364), (332, 312), (346, 288)], [13, 10, 7, 4.5])            # дальняя рука
-    far += chain([(364, 398), (452, 386), (520, 322), (548, 312)], [19, 13, 8.5, 5.5])         # дальняя нога
-    near = limb(chest, 35, pelvis, 27)                                                         # корпус
-    near += limb((262, 446), 30, (300, 424), 30)                                               # плечи и грудь
-    near += limb((252, 466), 12, (232, 484), 10.5)                                             # шея
-    near += chain([(262, 440), (226, 382), (214, 322), (221, 294)], [14, 10.5, 7.5, 5])        # ближняя рука
-    near += chain([(350, 384), (420, 326), (430, 236), (454, 214)], [20, 14, 9, 6])            # ближняя нога
-    # голова запрокинута; волосы поднимаются к поверхности
-    near += '<ellipse cx="216" cy="498" rx="23" ry="27" transform="rotate(-40 216 498)"/>'
-    near += ('<path d="M198 502 C 178 472 184 440 200 420 C 203 438 209 446 216 451 C 213 430 222 414 237 406 '
-             'C 236 426 242 438 249 447 C 253 454 250 464 244 471 C 228 464 210 474 198 502 Z"/>')
-    # полы куртки и штанина тоже тянутся вверх
-    near += '<path d="M318 384 Q 352 330 392 322 Q 388 356 366 390 Z"/>'
-    near += '<path d="M290 404 Q 300 356 330 338 Q 334 370 322 400 Z"/>'
-    near += '<path d="M416 250 Q 404 224 420 206 Q 432 224 444 244 Z"/>'
-    return far, near
+
+def shaded(shapes, light, dark, dx=-9, dy=-8):
+    """Часть фигуры в два тона: тёмная основа и светлая копия со сдвигом к свету, обрезанная по основе.
+    Получается мягкая «целлулоидная» тень по нижнему правому краю каждой формы."""
+    _clip[0] += 1
+    cid = f"c{_clip[0]}"
+    return (f'<clipPath id="{cid}">{shapes}</clipPath><g fill="{dark}">{shapes}</g>'
+            f'<g clip-path="url(#{cid})"><g fill="{light}" transform="translate({dx} {dy})">{shapes}</g></g>')
 
 
 def figure():
-    # Фигура неподвижна: полосы — отдельные картинки и стартуют не одновременно, движение рвалось бы на стыках.
-    # Живым остаётся то, что на стыках незаметно: свечение, лучи, взвесь и пузырьки.
-    far, near = body_parts()
+    """Человек, уходящий в глубину спиной вниз: голова ниже тела, одна рука тянется к поверхности.
+
+    Оригинальная фигура из простых форм, около 7,5 «голов». Фигура неподвижна: полосы — отдельные картинки
+    и стартуют не одновременно, движение рвалось бы на стыках. Живыми остаются свет, взвесь и пузырьки.
+    """
+    _clip[0] = 0
+    navy, ink = "#0a2c86", "#051650"
+    # — дальние рука и нога (темнее, за телом) —
+    far = shaded(chain([(286, 474), (334, 404), (392, 352)], [18, 14, 10]), "#2a6fdc", "#0f3fa8")       # рукав
+    far += shaded(chain([(392, 352), (420, 326)], [9, 6]), "#cfe8ff", "#7fb6f2")                           # кисть
+    far += shaded(chain([(392, 436), (506, 440), (590, 380)], [26, 18, 12]), "#1c56c2", navy)             # штанина
+    far += shaded(chain([(590, 380), (628, 374)], [12, 8]), "#16409c", ink)                               # ботинок
+    # — корпус: пиджак, полы тянутся вверх —
+    jacket = limb((250, 504), 47, (372, 424), 37)
+    jacket += limb((236, 482), 30, (300, 452), 34)
+    jacket += '<path d="M322 408 Q 372 330 430 318 Q 426 372 392 430 Z"/>'
+    jacket += '<path d="M282 440 Q 300 366 350 344 Q 352 396 330 446 Z"/>'
+    body = shaded(jacket, "url(#cloth)", navy)
+    # рубашка и галстук, который поднимается вверх
+    body += '<path d="M212 498 L 262 470 L 258 520 Z" fill="#eaf6ff"/>'
+    body += '<path d="M244 494 Q 262 440 252 396 Q 274 432 268 488 Z" fill="#061a5c"/>'
+    # — ближняя нога —
+    near_leg = shaded(chain([(374, 414), (474, 350), (482, 234)], [28, 20, 13]), "#2a6fdc", navy)
+    near_leg += '<path d="M468 250 Q 452 216 470 194 Q 488 214 500 240 Z" fill="#1c56c2"/>'                # штанина тянется вверх
+    near_leg += shaded(chain([(482, 234), (516, 204)], [13, 9]), "#16409c", ink)                         # ботинок
+    # — ближняя рука тянется к поверхности —
+    arm = shaded(chain([(236, 478), (212, 386), (236, 306)], [20, 15, 11]), "url(#cloth)", navy)
+    arm += '<path d="M222 324 Q 214 296 226 278 Q 240 294 250 314 Z" fill="#eaf6ff"/>'                    # манжета
+    hand = chain([(238, 300), (250, 266)], [10, 7])
+    hand += chain([(250, 268), (262, 240)], [4.5, 3]) + chain([(246, 266), (250, 234)], [4.5, 3])
+    hand += chain([(240, 268), (238, 238)], [4.2, 2.8]) + chain([(254, 276), (274, 258)], [4.2, 2.8])
+    arm += shaded(hand, "url(#skin)", "#8fc0f4", -4, -4)
+    # — шея и голова: человек лежит на спине, лицо смотрит вверх —
+    head = limb((218, 520), 16, (194, 538), 14)
+    head += '<ellipse cx="172" cy="554" rx="31" ry="36" transform="rotate(-42 172 554)"/>'
+    face = shaded(head, "url(#skin)", "#8fc0f4", -7, -6)
+    # закрытый глаз, бровь и рот — тонкими штрихами
+    face += ('<path d="M150 540 q 8 -7 17 -3" fill="none" stroke="#123a9c" stroke-width="2.6" stroke-linecap="round"/>'
+             '<path d="M144 531 q 10 -9 22 -5" fill="none" stroke="#123a9c" stroke-width="2" stroke-linecap="round" opacity=".7"/>'
+             '<path d="M170 527 q 5 -3 9 1" fill="none" stroke="#123a9c" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>')
+    # волосы: темя и затылок, пряди поднимаются к поверхности слева от лица
+    hair = ('<path d="M146 592 C 126 580 118 556 126 532 C 132 548 140 556 150 560 C 156 572 168 584 186 590 '
+            'C 200 594 208 586 212 574 C 216 590 208 606 190 610 C 172 612 156 604 146 592 Z"/>'
+            '<path d="M128 566 C 104 536 104 494 124 462 C 126 488 132 504 142 514 C 134 484 142 452 164 432 '
+            'C 162 462 168 482 178 496 C 170 512 150 526 138 548 C 134 556 132 562 128 566 Z"/>')
+    face += shaded(hair, "#1a4cb8", "#061650", -6, -5)
     return f"""
-<ellipse cx="340" cy="400" rx="270" ry="230" fill="url(#halo)">
-<animate attributeName="opacity" values="1;.55;1" dur="8s" repeatCount="indefinite"/></ellipse>
-<g>
-<g transform="translate(330 405) scale(1.16) rotate(-3) translate(-340 -400)">
-<g fill="#0a2a7a">{far}</g>
-<g fill="#bfe6ff" opacity=".9" transform="translate(-5 -4)" filter="url(#blur3)">{near}</g>
-<g fill="url(#body)">{near}</g>
-</g>
+<ellipse cx="350" cy="420" rx="330" ry="290" fill="url(#halo)">
+<animate attributeName="opacity" values="1;.6;1" dur="8s" repeatCount="indefinite"/></ellipse>
+<g transform="translate(330 420) rotate(-4) scale(1.02) translate(-350 -420)">
+<g opacity=".5" filter="url(#blur8)" fill="#bfe6ff" transform="translate(-8 -8)">{jacket}</g>
+{far}
+{near_leg}
+{body}
+{arm}
+{face}
 </g>"""
 
 
@@ -185,12 +226,12 @@ def bubbles():
     """Пузырьки воздуха: поднимаются от лица к поверхности, покачиваясь."""
     out = []
     for i in range(16):
-        x = random.uniform(190, 300) + i * 2
+        x = random.uniform(150, 290) + i * 2
         r = random.choice([2.2, 2.8, 3.4, 4.2, 5.2, 6.5, 8.5])
         dur = random.uniform(6.5, 11.5)
         begin = random.uniform(0, dur)
         sway = random.uniform(8, 26) * random.choice([-1, 1])
-        y0 = random.uniform(470, 520)
+        y0 = random.uniform(500, 560)
         out.append(
             f'<circle cx="{x:.0f}" cy="{y0:.0f}" r="{r}" fill="#e9f7ff" fill-opacity=".10" stroke="#e9f7ff" stroke-opacity=".8" stroke-width="{max(1, r * .22):.1f}">'
             f'<animate attributeName="cy" values="{y0:.0f};-20" dur="{dur:.1f}s" begin="-{begin:.1f}s" repeatCount="indefinite"/>'
@@ -205,38 +246,41 @@ def bubbles():
 
 
 def header():
-    """[(y_min, y_max, svg)] — шапка: имя, роль, адрес профиля."""
-    x = 1136
+    """[(y_min, y_max, svg)] — шапка: имя крупно, роль, адрес профиля."""
     return [
-        (0, H, f'<rect x="{W * .42:.0f}" width="{W * .58:.0f}" height="{H}" fill="url(#shade)"/>'),
-        (20, 100, BOLD.path(NAME, 58, x, 84, anchor="end", spacing=1.5, fill="#ffffff")),
-        (90, 126, SEMI.path(ROLE, 19, x - 2, 116, anchor="end", spacing=1.6, fill="#bfe3ff")),
-        (126, 142, f'<polygon points="{x - 430},132 {x + 6},132 {x + 2},137 {x - 434},137" fill="#7fd0ff"/>'),
-        (24, 52, SEMI.path(HANDLE, 16, 44, 44, spacing=1.4, fill="#e6f5ff", opacity=".85")),
+        (0, H, f'<rect x="{W * .5:.0f}" width="{W * .5:.0f}" height="{H}" fill="url(#shade)"/>'),
+        (0, 110, f'<polygon points="36,26 500,26 484,98 20,98" fill="#041a66" opacity=".55"/>'),
+        (20, 100, BOLD.path(NAME, 50, 52, 76, spacing=1.2, fill="#ffffff")),
+        (70, 110, SEMI.path(ROLE, 15.5, 54, 94, spacing=1.3, fill="#bfe3ff")),
+        (10, 50, SEMI.path(HANDLE, 15, 1150, 40, anchor="end", spacing=1.4, fill="#e6f5ff", opacity=".8")),
     ]
 
 
 def menu():
-    """[(y_min, y_max, svg)] — строки меню; запас по высоте учитывает наклон строки."""
+    """[(y_min, y_max, svg)] — строки меню: огромные плотные надписи со сдвигами, первый пункт выделен светлой плашкой.
+    Пояснение — мелкой строкой под надписью, по правому краю: слева от надписей место занято фигурой."""
     out = []
+    shift = [0, -54, -14, -78, -30, -62]
+    size = 106
     for i, (_key, label, note, _url) in enumerate(ITEMS):
         y0 = TOP + i * ROW
-        base = y0 + 62
-        x = 1136 - i * 14            # строки ступенькой уходят влево: меню стоит по диагонали
-        size = 74
-        w = BOLD.width(label, size, 1.0)
-        g = [f'<g transform="rotate(-3.2 {x} {base})">']
-        # номер и тонкая линия-указатель
-        g.append(SEMI.path(f"{i + 1:02d}", 22, x - w - 22, base - 34, anchor="end", spacing=1, fill="#7fd0ff"))
-        g.append(f'<polygon points="{x - w - 150},{base - 18} {x - w - 20},{base - 18} {x - w - 22},{base - 15} {x - w - 152},{base - 15}" fill="#7fd0ff" opacity=".7"/>')
-        # подпись: тень со сдвигом и сам текст
-        g.append(BOLD.path(label, size, x + 5, base + 5, anchor="end", spacing=1.0, fill="#0a2f9a"))
-        g.append(BOLD.path(label, size, x, base, anchor="end", spacing=1.0, fill="#ffffff"))
-        g.append(SEMI.path(note, 19.5, x - 2, base + 25, anchor="end", spacing=.5, fill="#cfe9ff"))
-        # стрелка: строка — ссылка
-        g.append(f'<polygon points="{x + 16},{base - 44} {x + 34},{base - 28} {x + 12},{base - 18}" fill="#7fd0ff"/>')
+        base = y0 + 76
+        x = 1150 + shift[i % len(shift)]
+        w = BOLD.width(label, size, 0)
+        g = [f'<g transform="rotate(-4.5 {x} {base})">']
+        if i == 0:
+            # выделенный пункт: светлая скошенная плашка, текст тёмный
+            plate = f"{x - w - 44},{base - 84} {x + 34},{base - 92} {x + 16},{base + 8} {x - w - 66},{base + 16}"
+            g.append(f'<polygon points="{plate}" fill="#041a66" opacity=".5" transform="translate(10 10)"/>')
+            g.append(f'<polygon points="{plate}" fill="url(#pick)"/>')
+            g.append(BOLD.path(label, size, x, base, anchor="end", fill="#0a2f9a"))
+        else:
+            tone = "#ffffff" if i % 2 else "#d4ecff"
+            g.append(BOLD.path(label, size, x + 7, base + 7, anchor="end", fill="#041a66", opacity=".85"))
+            g.append(BOLD.path(label, size, x, base, anchor="end", fill=tone))
+        g.append(SEMI.path(note, 16.5, x - 4, base + 31, anchor="end", spacing=.5, fill="#d6ecff"))
         g.append("</g>")
-        out.append((base - 80, base + 70, "\n".join(g)))
+        out.append((base - 130, base + 80, "\n".join(g)))
     return out
 
 
