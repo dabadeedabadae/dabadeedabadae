@@ -256,8 +256,7 @@ def readme_block():
     parts = [f'<a href="https://github.com/dabadeedabadae"><img src="./menu/00-top.svg" width="100%" align="top" alt="{NAME} — {ROLE.lower()}" /></a>']
     for i, (key, label, note, url) in enumerate(ITEMS):
         parts.append(f'<a href="{url}"><img src="./menu/{i + 1:02d}-{key}.svg" width="100%" align="top" alt="{label} — {note}" /></a>')
-    # Нижняя полоса тоже в ссылке: картинку без ссылки GitHub сам делает ссылкой на её файл.
-    parts.append('<a href="https://github.com/dabadeedabadae"><img src="./menu/99-bottom.svg" width="100%" align="top" alt="" /></a>')
+    parts.append('<img src="./menu/99-bottom.svg" width="100%" align="top" alt="" />')
     # Одной строкой и без пробелов между тегами: иначе между полосами появляются щели.
     return '<p align="center">' + "".join(parts) + "</p>"
 
